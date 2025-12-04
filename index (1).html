@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KBL Graphics | Keziah Bless Lacap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lavishly+Yours&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Light mode variables - Purple Gradient Theme with High Contrast */
+            --primary-color: #6a0dad; /* Darker purple for better contrast */
+            --primary-dark: #4b0082; /* Even darker purple */
+            --primary-light: #9370db; /* Lighter purple */
+            --gradient-start: #8a2be2;
+            --gradient-mid: #9d4edd;
+            --gradient-end: #b57eed;
+            --bg-color: #f5f0ff; /* Lighter background for better contrast */
+            --text-color: #1a1a2e; /* Much darker text for readability */
+            --text-secondary: #2d2d44; /* Secondary text color */
+            --card-bg: #ffffff;
+            --header-bg: #ffffff;
+            --border-color: #d1c4e9; /* Lighter border */
+            --shadow-color: rgba(106, 13, 173, 0.15); /* More visible shadow */
+            --overlay-light: rgba(255, 255, 255, 0.95); /* Stronger overlay */
+            
+            /* Transition for dark mode */
+            --transition-speed: 0.4s;
+        }
+        
+        .dark-mode {
+            /* Dark mode variables - Dark Purple Gradient */
+            --primary-color: #a855f7;
+            --primary-dark: #8a2be2;
+            --primary-light: #c084fc;
+            --gradient-start: #121212;
+            --gradient-mid: #2d1b69;
+            --gradient-end: #4a1e8a;
+            --bg-color: #0f0b1a;
+            --text-color: #f8f9fa; /* Brighter text for dark mode */
+            --text-secondary: #e0e0e0;
+            --card-bg: #1a1625;
+            --header-bg: #1a1625;
+            --border-color: #333344; /* More visible border */
+            --shadow-color: rgba(168, 85, 247, 0.25); /* More visible shadow */
+            --overlay-light: rgba(26, 22, 37, 0.95); /* Stronger overlay */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color var(--transition-speed), 
+                        color var(--transition-speed),
+                        border-color var(--transition-speed),
+                        box-shadow var(--transition-speed);
+        }
+        
+        body {
+            font-family: 'TikTok Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: linear-gradient(135deg, var(--gradient-start), var(--gradient-mid), var(--gradient-end));
+            min-height: 100vh;
+        }
+        
+        /* Enhanced readability overlay for light mode */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(138, 43, 226, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(181, 126, 237, 0.08) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation - Enhanced Contrast */
+        header {
+            background-color: var(--header-bg);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .dark-mode header {
+            border-bottom: 2px solid rgba(168, 85, 247, 0.3);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-color); /* Changed to text color for better contrast */
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'TikTok Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        
+        .logo-highlight {
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .logo i {
+            font-size: 30px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .logo-sub {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            display: block;
+            margin-top: -5px;
+            text-transform: none;
+            letter-spacing: 0.5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            padding: 8px 0;
+            font-family: 'TikTok Sans', sans-serif;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+        
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+        
+        /* Theme Toggle - Fixed Border Issue */
+        .theme-toggle {
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            color: white;
+            border: none;
+            width: 55px;
+            height: 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            /* Removed border property completely */
+        }
+        
+        .toggle-circle {
+            width: 22px;
+            height: 22px;
+            background-color: white;
+            border-radius: 50%;
+            position: absolute;
+            left: 3px;
+            transition: transform var(--transition-speed);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dark-mode .toggle-circle {
+            transform: translateX(26px);
+        }
+        
+        .theme-toggle i {
+            font-size: 12px;
+            position: absolute;
+        }
+        
+        .fa-sun {
+            left: 8px;
+            color: #ffd700;
+        }
+        
+        .fa-moon {
+            right: 8px;
+            color: #f0e68c;
+        }
+        
+        /* Hero Section - Enhanced Readability */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            z-index: -1;
+        }
+        
+        .dark-mode .hero::before {
+            background: rgba(15, 11, 26, 0.85);
+        }
+        
+        .hero-content {
+            background-color: var(--overlay-light);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border: 2px solid var(--border-color);
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+            font-family: 'TikTok Sans', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+        
+        .hero-highlight {
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: block;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--text-color);
+            opacity: 0.9;
+            font-weight: 400;
+            line-height: 1.8;
+        }
+        
+        /* Main Button - Fixed Border Issue */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            border: none; /* Removed border completely */
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(106, 13, 173, 0.3);
+            font-family: 'TikTok Sans', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-light), var(--primary-color));
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+        
+        .btn:hover::before {
+            left: 0;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(106, 13, 173, 0.4);
+        }
+        
+        /* Portfolio Section - Enhanced Contrast */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            position: relative;
+            font-family: 'TikTok Sans', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-color);
+            padding-top: 20px;
+        }
+        
+        .section-title span {
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+        
+        .portfolio {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .portfolio::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            z-index: -1;
+        }
+        
+        .dark-mode .portfolio::before {
+            background: rgba(15, 11, 26, 0.7);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+        
+        /* Filter Buttons - Fixed Border Issue */
+        .filter-btn {
+            padding: 10px 24px;
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'TikTok Sans', sans-serif;
+            font-size: 0.95rem;
+            background-color: rgba(255, 255, 255, 0.8);
+            /* Ensure no outline remains */
+            outline: none;
+        }
+        
+        .dark-mode .filter-btn {
+            background-color: rgba(26, 22, 37, 0.8);
+        }
+        
+        /* Fixed: Removed border completely on active/hover */
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            color: white;
+            border: none; /* Changed from border-color: transparent to border: none */
+            box-shadow: 0 5px 15px rgba(106, 13, 173, 0.3);
+            /* Ensure no border remains */
+            outline: none;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+        }
+        
+        .portfolio-item {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 2px solid var(--border-color);
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .portfolio-content {
+            padding: 25px;
+        }
+        
+        .portfolio-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--text-color);
+            font-family: 'TikTok Sans', sans-serif;
+            font-weight: 700;
+        }
+        
+        .portfolio-highlight {
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .portfolio-content p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+        
+        /* Skills Section - Better Contrast */
+        .skills {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .skills::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            z-index: -1;
+        }
+        
+        .dark-mode .skills::before {
+            background: rgba(15, 11, 26, 0.7);
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 35px;
+        }
+        
+        .skill-item {
+            text-align: center;
+            width: 160px;
+            padding: 25px 20px;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border: 2px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .skill-icon {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .skill-item h3 {
+            font-family: 'TikTok Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-color);
+        }
+        
+        /* About Section - Better Readability */
+        .about {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            z-index: -1;
+        }
+        
+        .dark-mode .about::before {
+            background: rgba(15, 11, 26, 0.7);
+        }
+        
+        .about-content {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+            background-color: var(--overlay-light);
+            border-radius: 20px;
+            padding: 60px 50px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border: 2px solid var(--border-color);
+        }
+        
+        .about-content p {
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            font-weight: 400;
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+        
+        .about-highlight {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        
+        .signature {
+            font-family: 'Lavishly Yours', cursive;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-top: 30px;
+            display: block;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Contact Section - Enhanced Contrast */
+        .contact {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            z-index: -1;
+        }
+        
+        .dark-mode .contact::before {
+            background: rgba(15, 11, 26, 0.7);
+        }
+        
+        .contact-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--overlay-light);
+            border-radius: 20px;
+            padding: 60px 50px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border: 2px solid var(--border-color);
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'TikTok Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            outline: none; /* Removed outline to prevent border artifacts */
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 13, 173, 0.2);
+            background-color: var(--card-bg);
+        }
+        
+        .form-group textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+        
+        /* Footer - Better Contrast */
+        footer {
+            background-color: var(--header-bg);
+            padding: 50px 0 20px;
+            text-align: center;
+            border-top: 2px solid var(--border-color);
+            margin-top: 50px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(106, 13, 173, 0.3);
+            border: none; /* Removed border completely */
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(106, 13, 173, 0.4);
+        }
+        
+        .copyright {
+            color: var(--text-color);
+            font-size: 0.95rem;
+            font-family: 'TikTok Sans', sans-serif;
+            font-weight: 400;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            nav a {
+                font-size: 0.95rem;
+            }
+            
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero-content {
+                padding: 40px 25px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .about-content,
+            .contact-container {
+                padding: 40px 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+                line-height: 1.2;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .filter-buttons {
+                gap: 10px;
+            }
+            
+            .filter-btn {
+                padding: 8px 18px;
+                font-size: 0.9rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .portfolio-content h3 {
+                font-size: 1.3rem;
+            }
+            
+            .skills-container {
+                gap: 20px;
+            }
+            
+            .skill-item {
+                width: 140px;
+                padding: 20px 15px;
+            }
+            
+            .social-links {
+                gap: 15px;
+            }
+            
+            .social-links a {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* Additional readability enhancements */
+        .readability-overlay {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .readability-overlay::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.85);
+            z-index: -1;
+            border-radius: inherit;
+        }
+        
+        .dark-mode .readability-overlay::before {
+            background-color: rgba(26, 22, 37, 0.85);
+        }
+        
+        /* Fix for any remaining focus outlines */
+        button:focus,
+        a:focus,
+        input:focus,
+        textarea:focus {
+            outline: none;
+        }
+        
+        /* Special fix for filter buttons to prevent border artifacts */
+        .filter-btn.active::after,
+        .filter-btn:hover::after {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-palette"></i> 
+                <div>
+                    <span class="logo-highlight">KBL</span> Graphics
+                    <span class="logo-sub">Keziah Bless Lacap</span>
+                </div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+                <span class="toggle-circle"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content readability-overlay">
+                <h1><span class="hero-highlight">KBL Graphics</span></h1>
+                <div class="hero-subtitle">by Keziah Bless Lacap</div>
+                <p>Welcome to my creative design portfolio featuring branding, UI/UX, illustration, and print design projects. I specialize in creating compelling visual experiences with a distinctive purple gradient aesthetic.</p>
+                <a href="#portfolio" class="btn">Explore My Work</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <h2 class="section-title">My <span>Portfolio</span></h2>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="branding">Branding</button>
+                <button class="filter-btn" data-filter="ui-ux">UI/UX Design</button>
+                <button class="filter-btn" data-filter="illustration">Illustration</button>
+                <button class="filter-btn" data-filter="print">Print Design</button>
+            </div>
+            
+            <div class="portfolio-grid">
+                <!-- Portfolio Items -->
+                <div class="portfolio-item" data-category="branding">
+                    <img src="https://images.unsplash.com/photo-1634942537034-2531766767d1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Brand Identity Design" class="portfolio-img">
+                    <div class="portfolio-content">
+                        <h3><span class="portfolio-highlight">Violet</span> Brand Identity</h3>
+                        <p>Complete brand identity system for a tech startup, featuring logo, color palette, and brand guidelines with purple gradient elements.</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="ui-ux">
+                    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Mobile App UI" class="portfolio-img">
+                    <div class="portfolio-content">
+                        <h3><span class="portfolio-highlight">Fitness App</span> UI/UX</h3>
+                        <p>User interface and experience design for a fitness tracking mobile application with purple gradient accents and intuitive navigation.</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="illustration">
+                    <img src="https://images.unsplash.com/photo-1580894894513-541e068a3e2b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Digital Illustration" class="portfolio-img">
+                    <div class="portfolio-content">
+                        <h3><span class="portfolio-highlight">Abstract Digital</span> Art Series</h3>
+                        <p>A collection of digital illustrations exploring geometric patterns and purple gradient color themes for modern interiors.</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="print">
+                    <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Magazine Layout" class="portfolio-img">
+                    <div class="portfolio-content">
+                        <h3><span class="portfolio-highlight">Trader's Magazine</span> Layout</h3>
+                        <p>Editorial design for a Trader's magazine, featuring innovative typography and layout with purple gradient accents.</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="branding">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Packaging Design" class="portfolio-img">
+                    <div class="portfolio-content">
+                        <h3><span class="portfolio-highlight">Product Packaging</span> Design</h3>
+                        <p>Packaging design for a skincare line, incorporating elegant purple gradients and minimalist aesthetics.</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="ui-ux">
+                    <img src="https://images.unsplash.com/photo-1561070791-4c9b95a9e2a9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Website Design" class="portfolio-img">
+                    <div class="portfolio-content">
+                        <h3><span class="portfolio-highlight">E-commerce Website</span> Redesign</h3>
+                        <p>Complete redesign of an e-commerce platform with improved user flow, purple gradient theme, and enhanced visual design.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">My <span>Expertise</span></h2>
+            
+            <div class="skills-container">
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <h3>Digital Illustration</h3>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-brush"></i>
+                    </div>
+                    <h3>Brand Identity</h3>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-object-group"></i>
+                    </div>
+                    <h3>UI/UX Design</h3>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-print"></i>
+                    </div>
+                    <h3>Print & Editorial</h3>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Responsive Design</h3>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Color Theory</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About <span>Me</span></h2>
+            
+            <div class="about-content readability-overlay">
+                <p>Hello! I'm <span class="about-highlight">Keziah Bless Lacap</span>, a passionate graphic designer with a focus on creating visually compelling designs that tell stories and evoke emotions. With over 7 years of experience, I've developed a unique style that often incorporates purple gradients and modern aesthetics.</p>
+                <p>My design philosophy centers on the harmony between form and function, creating work that is not only beautiful but also effective in achieving communication goals. I believe that great design should be accessible, intuitive, and memorable.</p>
+                    <p>I specialize in branding, UI/UX design, and digital illustration, with my work being recognized in several design publications. When I'm not designing, I enjoy exploring new creative tools, mentoring aspiring designers, and experimenting with mixed media art.</p>
+                <span class="signature">Keziah Bless</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Let's <span>Connect</span></h2>
+            
+            <div class="contact-container readability-overlay">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea placeholder="Your Message" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#" title="Behance"><i class="fab fa-behance"></i></a>
+                <a href="https://www.facebook.com/keziah.blessia" title="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/_ziah.bless?igsh=Z2Vzam02YnA1dGNv" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            
+            <p class="copyright">© 2023 KBL Graphics | Keziah Bless Lacap. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or default to light
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            // Save theme preference
+            const currentTheme = body.classList.contains('dark-mode') ? 'dark' : 'light';
+            localStorage.setItem('theme', currentTheme);
+        });
+        
+        // Portfolio Filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Get filter value
+                const filterValue = button.getAttribute('data-filter');
+                
+                // Show/hide portfolio items based on filter
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Update active nav link
+                document.querySelectorAll('nav a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // In a real implementation, you would send the form data to a server
+            // For this demo, we'll just show an alert
+            alert('Thank you for your message, Keziah will get back to you soon!');
+            contactForm.reset();
+        });
+        
+        // Update active nav link based on scroll position
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Add subtle animation to portfolio items on load
+        window.addEventListener('load', () => {
+            portfolioItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(30px)';
+                item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, 100 + index * 100);
+            });
+            
+            // Add accessibility focus styles
+            const allFocusable = document.querySelectorAll('a, button, input, textarea, select');
+            allFocusable.forEach(element => {
+                element.addEventListener('focus', function() {
+                    this.style.outline = `3px solid var(--primary-color)`;
+                    this.style.outlineOffset = '2px';
+                });
+                
+                element.addEventListener('blur', function() {
+                    this.style.outline = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
